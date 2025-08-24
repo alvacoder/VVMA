@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const authMiddleware = require('../../middleware/auth');
+const {authMiddleware, admin} = require('../../middleware/auth');
 const { 
   getMyProfile,
   getUserById,
@@ -9,8 +9,8 @@ const {
 } = require('../../controllers/v2/userCtrl');
 
 router.get('/me', authMiddleware, getMyProfile);
-router.get('/:id', getUserById);
-router.patch('/:id', updateUser);
-router.delete('/:id', authMiddleware, deleteUser);
+router.get('/:id', admin, getUserById);
+router.patch('/:id', admin, updateUser);
+router.delete('/:id', admin, deleteUser);
 
 module.exports = router;
