@@ -10,7 +10,7 @@ const {
 
 router.get('/me', authMiddleware, getMyProfile);
 router.get('/:id', getUserById);
-router.patch('/:id', updateUser);
+router.patch('/:id', authMiddleware, updateUser);
 router.delete('/:id', authMiddleware, deleteUser);
 
 module.exports = router;
