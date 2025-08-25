@@ -13,7 +13,7 @@ const {
     removeGroupMemberCtrl,
     promoteToAdminCtrl
 } = require('../../controllers/v2/groupCtrl');
-const {authMiddleware} = require('../../middleware/auth');
+const authMiddleware = require('../../middleware/auth');
 const router = express.Router();
 router.use(authMiddleware);
 
