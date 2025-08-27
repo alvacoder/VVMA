@@ -23,7 +23,7 @@ const admin = async (req, res, next) => {
         
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
         if (decoded.role !== 'admin') {
-            return res.status(401).json({ error: 'Authorization required' });
+            return res.status(401).json({ error: 'Admin access required' });
         }
         req.user = decoded;
         next();
