@@ -18,3 +18,5 @@ jobs:
           dd_site: "datadoghq.eu"
           cpu_count: 2
           enable_performance_statistics: false
+          static_analysis_enabled: true
+          diff_aware: false
